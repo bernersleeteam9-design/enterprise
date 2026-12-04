@@ -1,0 +1,60 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Audit dependencies",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"set PATH=C:\\Program Files\\nodejs;%PATH%&&cd /d c:\\Users\\ZEROS UNS TECNOLOGIA\\Documents\\ptojecto_Empresa\\forma&&npm install&&npm run lint&&npx tsc --noEmit&&npx vitest run&&npm run build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "FORMA: Verify foundation",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"set PATH=C:\\Program Files\\nodejs;%PATH%&&cd /d c:\\Users\\ZEROS UNS TECNOLOGIA\\Documents\\ptojecto_Empresa\\forma&&if not exist node_modules npm install&&npm run lint&&npx tsc --noEmit&&npx vitest run&&npm run build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint - stylish",
+				"$tsc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "FORMA: Install dependencies",
+			"type": "shell",
+			"command": "C:\\PROGRA~1\\nodejs\\npm.cmd",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "FORMA npm install",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"& 'C:\\Program Files\\nodejs\\npm.cmd' install"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
